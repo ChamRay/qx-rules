@@ -1,0 +1,62 @@
+# ================================================================
+# 自建规则 · 国内直连修正
+# 来源：本地 filter_local 的人工修正项
+# 用途：修正第三方规则集（StreamingCN / Global / Proxy）错误把国内域名送代理
+# 更新：编辑本文件后 push，QX 按 update-interval 自动拉取
+# ================================================================
+
+# ---- B站：评论/API 直连（2026-12-04）----
+# 🎞StreamingCN 的 force-policy=网速超快 把整个B站送代理，绕日本/美国导致评论 20-37s
+host, api.bilibili.com, direct
+host, app.bilibili.com, direct
+host, m.bilibili.com, direct
+host, www.bilibili.com, direct
+host, api.biliapi.com, direct
+host, api.biliapi.net, direct
+host, app.biliapi.com, direct
+host, app.biliapi.net, direct
+# 补漏：StreamingCN 把这几个国内接口/CDN 也送了代理
+host, grpc.biliapi.net, direct
+host, apm-misaka.biliapi.net, direct
+host, cache.video.iqiyi.com, direct
+host, mobileso.bz.mgtv.com, direct
+host, upos-hz-mirrorakam.akamaized.net, direct
+
+# ---- 错误转向修正：国内站点被 Proxy/Global 规则集误送代理 ----
+host, community.oneplus.com, direct
+host, login.alibaba.com, direct
+host, merchant-rating.alibaba.com, direct
+host, c.mi.com, direct
+host, new.c.mi.com, direct
+
+# ---- Google 宽泛域名：不走 AI 专线，走普通加速 ----
+# 2026-12-04 修正：Calendar/Play/Chrome 更新等不该锁进 6 节点专线
+# AI 核心域名在 custom-ai.list 里用 host 精确规则保护
+host-suffix, googleapis.cn, direct
+
+# ---- 抖音/字节 CDN 国内直连 ----
+host-suffix, p3-sign.douyinpic.com, direct
+host-suffix, p3.douyinpic.com, direct
+host-suffix, lf-webcast-gr-sourcecdn.bytegecko.com, direct
+host-suffix, sf3-cdn-tos.douyinstatic.com, direct
+host, p9-ppx-sign.byteimg.com, direct
+
+# ---- 其他国内 / 私网直连 ----
+host, www.1qxs.com, direct
+host, tsdlri.xyz, direct
+host, svedeu.lol, direct
+host, t.emby.pro, direct
+host, emby.aca.best, direct
+host, stream2.misakaf.org, direct
+host, sr.809688.xyz, direct
+host, emby.fishchips.io, direct
+host, ad.12306.cn, direct
+host, sdkapp.uve.weibo.com, direct
+host-suffix, ucweb.com, direct
+host-suffix, kuwo.cn, direct
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 127.0.0.0/8, direct
+ip-cidr, 172.16.0.0/12, direct
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 224.0.0.0/24, direct
+ip-cidr, 182.254.116.0/24, direct

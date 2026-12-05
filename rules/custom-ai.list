@@ -1,0 +1,38 @@
+# ================================================================
+# 自建规则 · GPT / Claude / Antigravity 美国 AI 专线
+# 来源：本地 filter_local 的 AI 服务段
+# 策略：美国AI专线（仅 6 个合格美国节点，见 default.conf 的 [policy]）
+# 注意：host 精确规则优先于 host-suffix，Global 规则集里的精确规则会抢先，
+#       所以核心 API 域名必须用 host 精确匹配覆盖
+# ================================================================
+
+# ---- Antigravity / Google AI 核心 API：host 精确 ----
+host, cloudcode-pa.googleapis.com, 美国AI专线
+host, cloudaicompanion.googleapis.com, 美国AI专线
+host, cloudaicompanion-pa.googleapis.com, 美国AI专线
+host, daily-cloudcode-pa.googleapis.com, 美国AI专线
+host, antigravity-pa.googleapis.com, 美国AI专线
+host, antigravity.googleapis.com, 美国AI专线
+host, firebaselogging-pa.googleapis.com, 美国AI专线
+host, firebaselogging.googleapis.com, 美国AI专线
+host, aicode.googleapis.com, 美国AI专线
+host, o33249.ingest.sentry.io, 美国AI专线
+
+# ---- OpenAI / ChatGPT / Sora ----
+host-suffix, openai.com, 美国AI专线
+host-suffix, chatgpt.com, 美国AI专线
+host-suffix, oaistatic.com, 美国AI专线
+host-suffix, oaiusercontent.com, 美国AI专线
+host-suffix, sora.com, 美国AI专线
+host-suffix, livekit.cloud, 美国AI专线
+
+# ---- Anthropic / Claude ----
+host-suffix, anthropic.com, 美国AI专线
+host-suffix, claude.ai, 美国AI专线
+host-suffix, claudeusercontent.com, 美国AI专线
+
+# ---- Antigravity 域名后缀 ----
+host-suffix, antigravity.google, 美国AI专线
+host-suffix, antigravity-pa.googleapis.com, 美国AI专线
+host-suffix, cloudcode-pa.googleapis.com, 美国AI专线
+host-suffix, daily-cloudcode-pa.googleapis.com, 美国AI专线

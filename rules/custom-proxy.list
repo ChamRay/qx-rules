@@ -1,0 +1,37 @@
+# ================================================================
+# 自建规则 · 需要加速的境外站点
+# 来源：本地 filter_local 的人工加速项
+# 策略：网速超快 / 视频加速 / 日本延迟优选
+# ================================================================
+
+# ---- 视频站点：走满速专线 ----
+host-suffix, jable.tv, 视频加速
+
+# ---- 常用境外开发资源 ----
+host, m.ttshu8.com, 网速超快
+host, raw.githubusercontent.com, 网速超快
+host, sub.store, 网速超快
+host-suffix, github.com, 网速超快
+host-suffix, githubusercontent.com, 网速超快
+host-suffix, githubassets.com, 网速超快
+host-suffix, run.app, 网速超快
+host-suffix, cloudflare.com, 网速超快
+host-suffix, notion.so, 网速超快
+host-suffix, notion.site, 网速超快
+host-suffix, notion.com, 网速超快
+host-suffix, notion-static.com, 网速超快
+host-suffix, notionusercontent.com, 网速超快
+
+# ---- Google 宽泛域名：普通加速，不锁 AI 专线 ----
+host-suffix, googleapis.com, 网速超快
+host-suffix, google.com, 网速超快
+host-suffix, googleusercontent.com, 网速超快
+host-suffix, gstatic.com, 网速超快
+
+# ---- 日本节点优化 ----
+host, api.revenuecat.com, 日本延迟优选
+host, browser-intake-datadoghq.com, 日本延迟优选
+
+# ---- 广告 / 追踪拦截 ----
+ip-cidr, 180.76.76.200/32, reject
+host, ntb.lanjie100.com, reject
