@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/ChamRay/qx-rules/main/rules/custom-proxy.list,
 
 **关键说明**：
 
-1. **顺序**：`custom-direct` 必须在 `ChinaMax` 之后、第三方代理规则集之前；`custom-ai` 紧随其后；`custom-proxy` 放最后。
+1. **顺序**：三条订阅放在 `[filter_remote]` 最前面（在 ChinaMax 及所有第三方规则集之前），确保自建修正优先匹配。顺序为 `custom-direct` → `custom-ai` → `custom-proxy`。本地 `filter_local` 里的同名规则保留作兜底（GitHub 不可用时仍生效），不冲突。
 2. **force-policy 用法**：
    - `custom-direct.list` 用 `force-policy=direct` 强制全部直连——因为它专门修正第三方规则集的错误转向。
    - `custom-ai.list` 用 `force-policy=美国AI专线` 强制全部走 AI 专线。
